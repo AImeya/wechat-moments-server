@@ -1,0 +1,22 @@
+[Unit]
+Description=Native Weixin desktop account %i
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=wechatlinux%i
+Group=wechatlinux%i
+WorkingDirectory=/home/wechatlinux%i
+Environment=XDG_RUNTIME_DIR=/run/wechat-native-%i
+Environment=LANG=C.UTF-8 LC_ALL=C.UTF-8
+RuntimeDirectory=wechat-native-%i
+RuntimeDirectoryMode=0700
+UMask=0077
+ExecStart=/usr/bin/dbus-run-session -- /opt/wechat-moments-native/native/session.sh %i
+Restart=no
+KillMode=control-group
+TimeoutStopSec=15
+
+[Install]
+WantedBy=multi-user.target
